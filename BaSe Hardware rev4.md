@@ -1,0 +1,21 @@
+[[BaSe Hardware Architektur]]
+## Why a new hardware revision?
+Weaknesses of [[Base Hardware rev3b]]:
+- needs [[bananapi]] M1
+	- supply
+	- sata
+- The AtTiny816 comes with a series of problems
+	- supply situation is really bad now
+	- no free debug possibility
+	- free compiler allows no optimizations
+- [[SATA_Federkontaktverbindung.pdf|Connection over pistons]] has problems
+	- no impedance matching
+	- SATA connection is impossible on 1 of 3 BaSe
+- stepper seems overkill (expensive, big, needs [[stepper_driver_A4988|dedicated driver circuit]]) 
+- some more mechanical [[BaSe HW rev3b Mechanik Bugs]]
+
+## Development Documentation
+- [[BaSe HW rev4 Micorcontroller]]
+- [[BaSe HW rev4 Power concept]]
+- [[Base HW rev 4 USB Connection]]
+- [[Base rev4 Docking Mechanism]]

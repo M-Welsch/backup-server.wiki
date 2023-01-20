@@ -1,0 +1,39 @@
+{
+	"nodes":[
+		{"id":"4c32335df0cff474","x":-691,"y":-912,"width":400,"height":400,"color":"2","type":"file","file":"Tonne/p_BackupServer/Notes/BaSe Virtual NAS Docker testfile_generator.md"},
+		{"id":"ad16501ba2e3fad1","x":-1041,"y":-150,"width":400,"height":400,"color":"2","type":"file","file":"Tonne/p_BackupServer/Notes/BaSe Virtual NAS nginx.md"},
+		{"id":"59dec6f09c0df8d6","x":-201,"y":-378,"width":400,"height":400,"color":"2","type":"file","file":"Tonne/p_BackupServer/Notes/BaSe Virtual NAS Docker NFSD.md"},
+		{"id":"3bfce76ff505254f","x":-201,"y":539,"width":400,"height":400,"color":"2","type":"file","file":"Tonne/p_BackupServer/Notes/BaSe Virtual NAS Docker sshd.md"},
+		{"id":"5787fd6293a011ad","x":-1171,"y":-1150,"width":376,"height":477,"color":"5","type":"text","text":"# docker-compose\n\nruns all Containers. No arrows drawn for the sake of simplicity\n\n- [[BaSe Virtual NAS Docker sshd]]\n- [[BaSe Virtual NAS Docker NFSD]]\n- [[BaSe Virtual NAS nginx]]\n- [[BaSe Virtual NAS Docker testfile_generator]]\n\n## compose.yml\n\nis being filled by `virtual_nas.py`\n\nFiles see: https://github.com/M-Welsch/base-bcu/tree/bb0bef76b1af4227c0afe163fdeaa78e6ac9fdee/test/utils/backup_environment or ~/Workspaces/pycharm/base-bcu/test/utils/virtual_nas/"},
+		{"id":"3d11cdebda6e382a","x":-1041,"y":-573,"width":250,"height":60,"color":"5","type":"text","text":"\ncontrols containers. Arrows not drawn for simplicity"},
+		{"id":"59377bacd694863b","x":-126,"y":-796,"width":250,"height":176,"type":"text","text":"# Backup Source\n- shared directory \n- must be within `/mnt` on docker containers"},
+		{"id":"1ac16c25dba7e290","x":124,"y":89,"width":400,"height":400,"color":"2","type":"file","file":"Tonne/p_BackupServer/Notes/Base Virtual NAS RSYNCD.md"},
+		{"id":"0a61ad32340a1661","x":-2025,"y":-1111,"width":400,"height":400,"type":"file","file":"Tonne/p_BackupServer/Notes/BaSe Virtual NAS.md"},
+		{"id":"97f118dd09d4ef57","x":-2561,"y":-1111,"width":463,"height":400,"type":"file","file":"Tonne/p_BackupServer/Notes/BaSe Virtual HDD.md"},
+		{"id":"175063a6d7ded214","x":-3747,"y":-695,"width":655,"height":400,"type":"text","text":"# Backup Server Application module (under test)\n## has\n- backup sink\n\n## Interaction with VNAS\n- calls [[Base Virtual NAS RSYNCD|rsyncd]]\n- mounts network share over [[BaSe Virtual NAS Docker NFSD|nfs]]\n- interacts vnas over [[BaSe Virtual NAS Docker sshd|ssh]]\n\n\n\n"},
+		{"id":"cbb3d9d3de078f1e","x":-2794,"y":-1494,"width":696,"height":200,"type":"file","file":"Tonne/p_BackupServer/Notes/BaSe Virtual Backup Environment.md"},
+		{"id":"bc8391a07a7ec600","x":-3092,"y":-1687,"width":298,"height":60,"type":"text","text":"# Software Tests"},
+		{"id":"1e68e8c815837fa6","x":-2741,"y":-638,"width":590,"height":95,"color":"5","type":"text","text":"# mount nfs over `mount /tmp/backup_sink`\n- utilise entry in `/etc/fstab`"},
+		{"id":"2525a19f9b63aae8","x":-1882,"y":-390,"width":711,"height":95,"color":"5","type":"text","text":"# mount nfs over `mount /tmp/base_backup_source`\n- utilise entry in `/etc/fstab`"}
+	],
+	"edges":[
+		{"id":"84961001f5c526ca","fromNode":"ad16501ba2e3fad1","fromSide":"right","toNode":"59dec6f09c0df8d6","toSide":"left","color":"2","label":"forward port 2049"},
+		{"id":"60a1771b0b8d252d","fromNode":"ad16501ba2e3fad1","fromSide":"right","toNode":"1ac16c25dba7e290","toSide":"left","color":"2","label":"forward port 1234"},
+		{"id":"7fe8e305ac59aec2","fromNode":"4c32335df0cff474","fromSide":"right","toNode":"59377bacd694863b","toSide":"left","label":"fills"},
+		{"id":"47e3174cc2a4b58e","fromNode":"ad16501ba2e3fad1","fromSide":"right","toNode":"3bfce76ff505254f","toSide":"left","color":"2","label":"forward port 22"},
+		{"id":"e6ff779d97827440","fromNode":"175063a6d7ded214","fromSide":"right","toNode":"ad16501ba2e3fad1","toSide":"left","label":"Access over SSH/RSYNCD"},
+		{"id":"f885a4de644a7b5d","fromNode":"175063a6d7ded214","fromSide":"right","toNode":"2525a19f9b63aae8","toSide":"left","label":"os call"},
+		{"id":"8e6fa68ff1801a1c","fromNode":"2525a19f9b63aae8","fromSide":"right","toNode":"ad16501ba2e3fad1","toSide":"left","label":"access over NFS"},
+		{"id":"f2004eabb96827f6","fromNode":"0a61ad32340a1661","fromSide":"right","toNode":"5787fd6293a011ad","toSide":"left","label":"generates compose.yml"},
+		{"id":"c6ec025a91b75b7a","fromNode":"5787fd6293a011ad","fromSide":"bottom","toNode":"3d11cdebda6e382a","toSide":"top"},
+		{"id":"f7b50da471094635","fromNode":"bc8391a07a7ec600","fromSide":"bottom","toNode":"cbb3d9d3de078f1e","toSide":"top","label":"parametrizes"},
+		{"id":"70f22f6432730486","fromNode":"cbb3d9d3de078f1e","fromSide":"bottom","toNode":"0a61ad32340a1661","toSide":"top","label":"configures, runs"},
+		{"id":"312180b108edcca3","fromNode":"cbb3d9d3de078f1e","fromSide":"bottom","toNode":"97f118dd09d4ef57","toSide":"top","label":"instanciates"},
+		{"id":"e8c4eb442390dcf0","fromNode":"175063a6d7ded214","fromSide":"right","toNode":"1e68e8c815837fa6","toSide":"left","label":"os call"},
+		{"id":"d9b626d863f1f8e9","fromNode":"1e68e8c815837fa6","fromSide":"top","toNode":"97f118dd09d4ef57","toSide":"bottom"},
+		{"id":"b8095d42f8aeafff","fromNode":"59dec6f09c0df8d6","fromSide":"top","toNode":"59377bacd694863b","toSide":"bottom","label":"mounts"},
+		{"id":"0d688c50a539cffe","fromNode":"1ac16c25dba7e290","fromSide":"top","toNode":"59377bacd694863b","toSide":"right","label":"mounts"},
+		{"id":"563ad43f3dd05c1b","fromNode":"bc8391a07a7ec600","fromSide":"bottom","toNode":"175063a6d7ded214","toSide":"top","label":"tests"},
+		{"id":"082fb2102c86e070","fromNode":"cbb3d9d3de078f1e","fromSide":"bottom","toNode":"175063a6d7ded214","toSide":"top","label":"provides config files to"}
+	]
+}
