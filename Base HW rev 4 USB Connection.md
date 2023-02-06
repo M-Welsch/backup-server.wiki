@@ -1,4 +1,4 @@
-[[Backup Server (BaSe)]]
+[[BaSe Hardware rev4]]
 
 ```mermaid
 graph LR

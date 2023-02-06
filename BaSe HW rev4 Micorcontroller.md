@@ -1,4 +1,4 @@
-[[Backup Server (BaSe)]], [[2022-12-10]]
+[[BaSe Hardware rev4]]
 
 # Must Have
 - available

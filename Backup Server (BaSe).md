@@ -9,17 +9,15 @@ Für dieses Projekt sollte die Dokumentation hier in Obsidian eher kurzlebig sei
 
 # Dokumentation
 
-- [[BaSe Software Architektur]]
-- [[BaSe Hardware Architektur]]
-- [[BaSe Entwicklungstools]]
+- [[BaSe Roadmap]]
+- [[BaSe Steps for manual Installation]]
+- [[BaSe Software]]
+- [[BaSe Hardware]]
 - [[BaSe Einkauf]]
 - [[BaSe Developers Manual (WIP)]]
 
 # Protokolle
 
-# Zukunft
-
-- Bananapi mehr oder weniger abgekündigt, insgesamt ist der Markt Einplatinencomputer mit SATA-Anschluss eher klein. Mit USB3.0 schauts schon besser aus:
-  - https://www.slant.co/topics/1629/viewpoints/3/~best-single-board-computers~odroid-xu4#specs
-- Statt direkt an Festplatte anzudocken, an USB-Hub andocken: https://www.ebay.de/itm/115128868748
-- https://github.com/OLIMEX/OLINUXINO/tree/master/HARDWARE/A64-OLinuXino
+Aktuelle Punkte, die geklärt werden müssen
+- wie weit muss die Test-Suite funktionieren, wenn Maximilian high-Level änderungen macht
+	- welche Module sind betroffen

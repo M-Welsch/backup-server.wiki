@@ -1,4 +1,4 @@
-[[BaSe Hardware Architektur]]
+[[BaSe Hardware]]
 
 # Funktionseinheiten
 

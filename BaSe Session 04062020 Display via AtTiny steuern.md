@@ -2,6 +2,7 @@
 tags: "BaSe Protokolle", protokoll, avr
 up: "BaSe Protokolle", protokoll, avr
 ---
+[[Backup Server (BaSe)]]
 
 https://www.openhacks.com/uploadsproductos/eone-1602a1.pdf
 

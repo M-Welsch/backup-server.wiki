@@ -1,4 +1,4 @@
-[[BaSe Hardware Architektur]]
+[[Base Hardware rev3b]]
 
 - Bei BaSe_rev3b ist der Verfahrweg etwa 34mm lang
 - Die Gewindestange hat eine Ganghöge von 2mm
@@ -13,4 +13,4 @@ Aber:
 
 - welche Kraft wird benötigt??
 
-[img [Gleichstrommotor_12V_langsam.png]]
+![[Gleichstrommotor_12V_langsam.png]]

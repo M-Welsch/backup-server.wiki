@@ -2,6 +2,7 @@
 tags: "BaSe Protokolle", protokoll
 up: "BaSe Protokolle", protokoll
 ---
+[[Backup Server (BaSe)]]
 
 # Hardware Konfiguration
 
@@ -11,7 +12,7 @@ up: "BaSe Protokolle", protokoll
 - keine Gleichtaktdrossel/Ferritring in der Leitung
 - Pistons mit "roher Gewalt" zusammengedrückt
 
-[img[BaSe_SATA_Test_Pistons]]
+![[BaSe_SATA_Test_Pistons.png]]
 
 # Speed Tests
 
@@ -28,12 +29,13 @@ sudo hdparm -Tt /dev/sda
 
 ## Ergebnisse
 
-| Festplatte | Verbindung | `Timing chached reads `| `Timing buffered disk reads` |h
-| Samsung, "Filme + Dokus" | Pistons, siehe [Bild](BaSe_SATA_Test_Pistons) | 369.65 MB/sec | 81.51 MB/sec |
-| WD 2.0TB Platte | Pistons | 357.74 MB/sec | 127.04 MB/sec |
-| Samsung, "Filme + Dokus" | <a href="https://www.amazon.de/ORICO-Hard-Drive-Docking-Station/dp/B01E4YE4V8/ref=sr_1_18?__mk_de_DE=%C3%85M%C3%85%C5%BD%C3%95%C3%91&dchild=1&keywords=orico+3+5+docking+station&qid=1592252922&sr=8-18">Orico Festplattendock</a> | 334.78 MB/sec | 81.48 MB/sec |
-| WD 2.0TB Platte | Orico Festplattendock | 347.23 MB/sec | 129.15 MB/sec |
-| WD 2.0TB Platte | Orico Festplattendock | 120 MiB/s | mit RPi4 |
+| Festplatte               | Verbindung                                                                                                                                                                                                                         | `Timing chached reads ` | `Timing buffered disk reads` |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- | ---------------------------- |
+| Samsung, "Filme + Dokus" | Pistons, siehe [Bild](BaSe_SATA_Test_Pistons)                                                                                                                                                                                      | 369.65 MB/sec           | 81.51 MB/sec                 |
+| WD 2.0TB Platte          | Pistons                                                                                                                                                                                                                            | 357.74 MB/sec           | 127.04 MB/sec                |
+| Samsung, "Filme + Dokus" | <a href="https://www.amazon.de/ORICO-Hard-Drive-Docking-Station/dp/B01E4YE4V8/ref=sr_1_18?__mk_de_DE=%C3%85M%C3%85%C5%BD%C3%95%C3%91&dchild=1&keywords=orico+3+5+docking+station&qid=1592252922&sr=8-18">Orico Festplattendock</a> | 334.78 MB/sec           | 81.48 MB/sec                 |
+| WD 2.0TB Platte          | Orico Festplattendock                                                                                                                                                                                                              | 347.23 MB/sec           | 129.15 MB/sec                |
+| WD 2.0TB Platte          | Orico Festplattendock                                                                                                                                                                                                              | 120 MiB/s               | mit RPi4                     |
 
 ## Fazit
 

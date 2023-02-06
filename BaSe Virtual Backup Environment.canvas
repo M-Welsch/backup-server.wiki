@@ -1,0 +1,15 @@
+{
+	"nodes":[
+		{"id":"21bf47fcd35d5b5e","x":-1565,"y":-355,"width":387,"height":188,"type":"text","text":"## Instanciate Virtual NAS\nParams:\n- backup source directory (on NAS)"},
+		{"id":"185e70f856995814","x":-1102,"y":-355,"width":387,"height":188,"type":"text","text":"## Instanciate Virtual HDD"},
+		{"id":"97e0bda92f768d74","x":-676,"y":-95,"width":387,"height":188,"type":"text","text":"## Create Sourcefiles\nParams:\n- amount\n- bytesize of each sourcefile"},
+		{"id":"ef3fd2c64e042a7f","x":-239,"y":-95,"width":387,"height":188,"type":"text","text":"## create old backups\nParams:\n- amount\n- size of each"},
+		{"id":"6f4466a7363862ca","x":190,"y":-95,"width":387,"height":188,"type":"text","text":"## Copy files from source to sink\nto simulate unfinished backup"}
+	],
+	"edges":[
+		{"id":"35ddaa285a39fdba","fromNode":"ef3fd2c64e042a7f","fromSide":"right","toNode":"6f4466a7363862ca","toSide":"left"},
+		{"id":"b679e94ff600c045","fromNode":"21bf47fcd35d5b5e","fromSide":"right","toNode":"185e70f856995814","toSide":"left"},
+		{"id":"222e3343666b47a0","fromNode":"185e70f856995814","fromSide":"right","toNode":"97e0bda92f768d74","toSide":"left"},
+		{"id":"8705c6d9879d93ec","fromNode":"97e0bda92f768d74","fromSide":"right","toNode":"ef3fd2c64e042a7f","toSide":"left"}
+	]
+}

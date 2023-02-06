@@ -1,7 +1,4 @@
----
-tags: "BaSe HW rev3b", bug
-up: "BaSe HW rev3b", bug
----
+[[Base Hardware rev3b]]
 
 ## Bug 1: SATA Kabel sollte Führung über dem Schrittmotor bekommen:
 

@@ -1,4 +1,4 @@
-[[BaSe Software Architektur]]
+[[BaSe Software]]
 
 ## NFS
 - source is located on NAS in directory `/mnt/HDD/backup_source` this directory is shared over NFS

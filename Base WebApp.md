@@ -1,4 +1,4 @@
-[[BaSe Software Architektur]]
+[[BaSe Software]]
 
 Die WebApp ist eine in flask geschriebene Oberfläche in der dem User folgende Möglichkeiten zur Verfügung stehen:
 

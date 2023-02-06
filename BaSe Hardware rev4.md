@@ -1,4 +1,5 @@
-[[BaSe Hardware Architektur]]
+[[BaSe Hardware]]
+
 ## Why a new hardware revision?
 Weaknesses of [[Base Hardware rev3b]]:
 - needs [[bananapi]] M1

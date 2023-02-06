@@ -1,4 +1,4 @@
-[[BaSe Hardware Architektur]]
+[[BaSe Hardware]]
 
 BaSe rev3a und rev3b unterscheiden sich in folgenden Punkten
 
