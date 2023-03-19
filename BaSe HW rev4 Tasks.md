@@ -1,0 +1,31 @@
+[[BaSe Hardware rev4]]
+
+- [x] run some basic program on the [[BaSe HW rev4 Microcontroller]]✅ 2023-03-17
+- [x] assemble 3d printing parts ✅ 2023-03-19
+- [x] test if docking mechanism basically works ✅ 2023-03-19
+- [ ] make USB-Serial Connection work
+	- if the [[ChibiOS]] implementation works, we stay with ChibiOS
+- [ ] implement code that performs
+	- [ ] driving the [[Base HW rev4 Docking Mechanism]]
+		- [ ] control the motor controller
+	- [ ] ADC measurements -> output on serial port (See above)
+- [ ] Test how high the current measurement pin goes when
+	- [ ] just driving
+	- [ ] mate
+	- [ ] unmate
+	- [ ] drive into holstered stop
+	- [ ] drive into hard stop
+- [ ] implement serial interface code (allow to receive commands)
+- [ ] implement docking command/procedure
+	- [ ] set some sane limits based on previous measurements
+	- [ ] "endswitches"
+		- [ ] pin `dock_sense` and/or `supply_sense` goes LOW
+		- [ ] increased current due to higher force when pushing the carriage in the (holstered) stop
+- [ ] implement long-term test
+	- [ ] repeatently dock and undock
+	- [ ] log everything
+		- [ ] time
+		- [ ] currents
+		- [ ] photos?
+		- [ ] VNA measurement of the connection?
+- [ ] be happy about really good results or adjust stuff

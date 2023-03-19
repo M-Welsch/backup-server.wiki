@@ -32,7 +32,7 @@ Total (excluding the future options):
 
 ## List
 current thinking: 
-- the [[BaSe HW rev4 Micorcontroller#^stm32f0|STM32]] has the better feature set.
+- the [[BaSe HW rev4 Microcontroller#^stm32f0|STM32]] has the better feature set.
 - the atmega might be a lower hanging fruit because I programmed a lot of avrs before
 	- might turn out to be false
 
@@ -56,3 +56,27 @@ https://www.digikey.de/de/products/detail/microchip-technology/ATMEGA32U2-MUR/22
 - >2kU available on digikey
 - ChibiOS has support ^[https://github.com/ChibiOS/ChibiOS/tree/master/os/hal/boards/ST_STM32F072B_DISCOVERY]
 - 
+
+# Log
+
+## USB Serial Connection
+see also: [[Base HW rev4 USB Connection]]
+This basically decides on whether to use [[ChibiOS]] or not. ChibiOS has a USB-Serial Module^[http://chibiforge.org/doc/21.11/hal/group___s_e_r_i_a_l___u_s_b.html], hat might just work.
+Downloaded [ChibiStudio](https://sourceforge.net/projects/chibios/) and ran it in `/home/chibios/Projects/ChibiStudio`. I used this path because it seemed to be hardcoded somewhere, didn't take the time to debug.
+In `halconf.h` we have a flag that says 
+```c
+/*
+* @brief Enables the SERIAL over USB subsystem.
+*/
+#if !defined(HAL_USE_SERIAL_USB) || defined(__DOXYGEN__)
+#define HAL_USE_SERIAL_USB FALSE
+#endif
+```
+
+Copied the demo project for the evalboard. It didn't compile, had to adjust the chibiOS path in the Makefile^[https://www.youtube.com/watch?v=_BphAbLPrIM]
+```makefile
+# Imported source files and paths.
+CHIBIOS := ../../chibios_stable-21.11.x
+```
+
+copied the demo from https://github.com/ChibiOS/ChibiOS/tree/master/demos/STM32/RT-STM32F070RB-NUCLEO64 to `/home/max/Workspaces/clion/BaSe_PCU_firstTry` and opened its Makefile in clion. Make and [[openocd]] just worked out of the box including on chip debugging!

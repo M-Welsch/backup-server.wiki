@@ -1,0 +1,17 @@
+backup_server
+- base_software
+	- base_bcu (repo)
+	- base_sbu (repo)
+	- base_webapp (repo)
+- base_hardware (repo)
+	- pcba
+		- archive
+			- base_sata_adapter_carriage (deprecated)
+			- base_sata_adapter_hdd (deprecated)
+		- base_usbc_adapter_hdd (sucessor for base_sata_adapter_hdd)
+		- base_pwr
+		- base_hmi
+	- mechanics
+		- archive
+		- ... solid-edge files ...
+	- bom (single csv file)

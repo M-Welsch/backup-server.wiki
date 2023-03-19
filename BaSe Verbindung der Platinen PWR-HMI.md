@@ -1,6 +1,7 @@
 [[BaSe Hardware]]
 
 # Mechanik
+- Test PCB [[BaSe_Testplatine_BPi_ZIF]]
 
 ## FFC Kabel, mindestens 2cm länge.
 

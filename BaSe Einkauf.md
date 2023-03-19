@@ -3,7 +3,7 @@
 ## 2022-12-14 Digikey
 
 Warenkorb: [[79163243.pdf]] auch als csv verfügbar
-- Mikrocontroller aus [[BaSe HW rev4 Micorcontroller]]
+- Mikrocontroller aus [[BaSe HW rev4 Microcontroller]]
 - Schaltregler aus [[BaSe HW rev4 Power concept]]
 - USB Steckverbinder
 
