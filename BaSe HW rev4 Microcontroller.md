@@ -80,3 +80,48 @@ CHIBIOS := ../../chibios_stable-21.11.x
 ```
 
 copied the demo from https://github.com/ChibiOS/ChibiOS/tree/master/demos/STM32/RT-STM32F070RB-NUCLEO64 to `/home/max/Workspaces/clion/BaSe_PCU_firstTry` and opened its Makefile in clion. Make and [[openocd]] just worked out of the box including on chip debugging!
+
+Then: added USB connections according to [[STM32F070RBT6 USB#Hardware]]. 
+![[Pasted image 20230327195024.png]]
+
+![[Pasted image 20230319230205.png]]
+Needed some fiddling with the clocks and some other config, but finally the pc recognized it as an USB device: 
+based on: /home/chibios/Projects/ChibiStudio/chibios_stable-21.11.x/demos/STM32/RT-STM32F103-STM3210E_EVAL-FATFS-USB/
+```
+26480cb (HEAD -> main) usb serial driver is properly recognized
+```
+
+### Clock Source
+needs HSI as clock source:
+![[Pasted image 20230609232754.png]]
+with this `mcuconf.h`
+```c
+/*  
+* HAL driver system settings.  
+*/  
+#define STM32_NO_INIT FALSE  
+#define STM32_PVD_ENABLE FALSE  
+#define STM32_PLS STM32_PLS_LEV0  
+#define STM32_HSI_ENABLED TRUE  
+#define STM32_HSI14_ENABLED TRUE  
+#define STM32_LSI_ENABLED TRUE  
+#define STM32_HSE_ENABLED FALSE  
+#define STM32_LSE_ENABLED FALSE  
+#define STM32_SW STM32_SW_PLL  
+#define STM32_PLLSRC STM32_PLLSRC_HSI  
+#define STM32_PREDIV_VALUE 1  
+#define STM32_PLLMUL_VALUE 6  
+#define STM32_HPRE STM32_HPRE_DIV1  
+#define STM32_PPRE STM32_PPRE_DIV1  
+#define STM32_MCOSEL STM32_MCOSEL_NOCLOCK  
+#define STM32_MCOPRE STM32_MCOPRE_DIV1  
+#define STM32_PLLNODIV STM32_PLLNODIV_DIV2  
+#define STM32_USBSW STM32_USBSW_PCLK  
+#define STM32_CECSW STM32_CECSW_HSI  
+#define STM32_I2C1SW STM32_I2C1SW_HSI  
+#define STM32_USART1SW STM32_USART1SW_PCLK  
+#define STM32_RTCSEL STM32_RTCSEL_LSI
+```
+
+currently reading over serial doesn't work. Have a look at [[ChibiOS Streams]]
+- [ ] make serial read work ⏳ 2023-03-21

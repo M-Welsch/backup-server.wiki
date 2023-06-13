@@ -1,4 +1,4 @@
-[[BaSe Hardware rev4]]
+	[[BaSe Hardware rev4]]
 
 for all [[BaSe HW rev4 Microcontroller]] related stuff, see [[STM32F070RBT6 USB]]
 

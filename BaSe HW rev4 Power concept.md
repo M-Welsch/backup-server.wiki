@@ -100,4 +100,7 @@ Total current draw @ 12V: $$I_{BaSeTotal} = 1,78A + 1,35A = 3,13A$$
 $$Iout > \Sigma{Consumers} = I_{SingleBoardComputer} + I_{Display Backlight} + I_{MicrocontrollerAndLdo} + I_{HDD5VRail} = 1,28A + 0,21A + 0,13A + 1,3A = 2,92A$$
 $$Iin = Iout * \frac {Voutbuck}{Vinbuck} * \frac 1 {\eta} = 2,92A * \frac 5 {12} * \frac 1 {90\%} = 1,35A$$
 
+# Bringup
+see: [[BaSe HW rev4 Bringup#5V SMPS]]
+
 [^1]: [[HDD current consumption]]

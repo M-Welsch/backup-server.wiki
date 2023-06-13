@@ -44,7 +44,7 @@ application.config['SBC_FW_FOLDER'] = "{}/sbc_fw_uploads".format(os.path.dirname
 
 # Letzter A-B-Vergleichsstand:
 
-Flashen über Konsole mit dem [Befehl aus Schritt 2](pyupdi_flashbefehl_mit_ttyS1) funktioniert. Mit dem folgenden Code allerdings nicht:
+Flashen über Konsole mit dem [Befehl aus Schritt 2](pyupdi_flashbefehl_mit_ttyS1.md) funktioniert. Mit dem folgenden Code allerdings nicht:
 
 ```python
 sbc_flash_command = ['su','-','max','-c','pyupdi.py -d tiny816 -c /dev/ttyS1 -f {}'.format(sbc_fw_filename)] # fixme: why can pyupdi not be run as root?

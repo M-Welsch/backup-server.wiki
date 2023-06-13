@@ -3,12 +3,14 @@
 - [x] run some basic program on the [[BaSe HW rev4 Microcontroller]]✅ 2023-03-17
 - [x] assemble 3d printing parts ✅ 2023-03-19
 - [x] test if docking mechanism basically works ✅ 2023-03-19
-- [ ] make USB-Serial Connection work
+- [ ] make virtual Comport work
+	- [x] Write ✅ 2023-03-21
+	- [ ] Read
 	- if the [[ChibiOS]] implementation works, we stay with ChibiOS
 - [ ] implement code that performs
 	- [ ] driving the [[Base HW rev4 Docking Mechanism]]
 		- [ ] control the motor controller
-	- [ ] ADC measurements -> output on serial port (See above)
+	- [ ] ADC measurements -> output on virtual comport (See above)
 - [ ] Test how high the current measurement pin goes when
 	- [ ] just driving
 	- [ ] mate

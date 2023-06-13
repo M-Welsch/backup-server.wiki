@@ -17,7 +17,11 @@ Weaknesses of [[Base Hardware rev3b]]:
 
 ## Development Documentation
 - [[BaSe HW rev4 Tasks]]
+- [[BaSe HW rev4 PCB Arrangement]]
+- [[BaSe HW rev4 PCB Layer stack]]
 - [[BaSe HW rev4 Microcontroller]]
 - [[BaSe HW rev4 Power concept]]
 - [[Base HW rev4 USB Connection]]
 - [[Base HW rev4 Docking Mechanism]]
+- [[BaSe HW rev4 Bringup]]
+	- [[BaSe HW rev4 Bugs]]

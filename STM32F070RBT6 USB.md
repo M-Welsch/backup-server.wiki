@@ -12,6 +12,7 @@ wire to these pins^[[[mcu_STM32F070RBT6.pdf]], page 28]
 - with [[ChibiOS]]
 	- https://github.com/ChibiOS/ChibiOS/tree/master/demos/STM32/RT-STM32F103-STM3210E_EVAL-FATFS-USB
 	- https://github.com/ChibiOS/ChibiOS/tree/master/demos/STM32/RT-STM32WB55CG-NUCLEO48_USB
+	- Serial Driver https://www.playembedded.org/blog/stm32-usart-chibios-serial/ and https://www.playembedded.org/blog/vcp-stm32-chibios/
 - without ChibiOS
 	- ...nothing so far
 
@@ -26,3 +27,6 @@ wire to these pins^[[[mcu_STM32F070RBT6.pdf]], page 28]
 			- internal 48Mhz trimmed on LSE (not good enough for host - but good enough for client?!)
 			- ~~MSI and LSE (only STM32L47x/L48x devices). We have STM32F0xxx~~
 ![[Pasted image 20230319221524.png|600]]
+
+# Caution
+ChibiOS (or the respecitve thread) seems to freeze in some way, when the PC doesn't pick up the data. I had a program that periodically sends out a string and toggles a LED. When I deactivate the terminal program on my pc (cutecom in my case), the LED stopped toggling after some time.

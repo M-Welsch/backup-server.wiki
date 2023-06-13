@@ -79,8 +79,9 @@ see [[Base HW rev4 USB Connection]]
 
 # Mechanical Concept
 A possibility to drive the carriage in the cleanest possible way would be to align the axis of the spindle with the axis of the usb connectors like this
-![[concentric_driving.excalidraw]]
+![[concentric_driving.excalidraw|500]]
 
+![[BaSe Docking Mechanis Overstaticness.excalidraw|500]]
 # Tests
 build a setup that continously docks and undocks the USB connection, measure the currents, times, to some extent the voltages and mount a usb-sticj. By that we test
 - durability of the docking mechanics
