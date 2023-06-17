@@ -25,3 +25,4 @@ Weaknesses of [[Base Hardware rev3b]]:
 - [[Base HW rev4 Docking Mechanism]]
 - [[BaSe HW rev4 Bringup]]
 	- [[BaSe HW rev4 Bugs]]
+- [[BaSe HW rev4 Power Backup]]
