@@ -1,7 +1,4 @@
----
-tags: "BaSe HW rev2 (Ende 2018 - Anfang 2020)"
-up: "BaSe HW rev2 (Ende 2018 - Anfang 2020)"
----
+[[BaSe Hardware rev2]]
 
 Das Board bekommt über einen Hohlstecker 12VDC von einem externen Netzteil. Diese werden benötigt, um eine 3,5’’ Festplatte zu betreiben.
 

@@ -1,6 +1,6 @@
 [[BaSe Hardware]]
 
-## Why a new hardware revision?
+# Why a new hardware revision?
 Weaknesses of [[Base Hardware rev3b]]:
 - needs [[bananapi]] M1
 	- supply
@@ -15,9 +15,10 @@ Weaknesses of [[Base Hardware rev3b]]:
 - stepper seems overkill (expensive, big, needs [[stepper_driver_A4988|dedicated driver circuit]]) 
 - some more mechanical [[BaSe HW rev3b Mechanik Bugs]]
 
-## Development Documentation
+# Development Documentation
 - [[BaSe HW rev4 Tasks]]
 - [[BaSe HW rev4 PCB Arrangement]]
+	- [[BaSe PWR V4_0]]
 - [[BaSe HW rev4 PCB Layer stack]]
 - [[BaSe HW rev4 Microcontroller]]
 - [[BaSe HW rev4 Power concept]]

@@ -124,4 +124,4 @@ with this `mcuconf.h`
 ```
 
 currently reading over serial doesn't work. Have a look at [[ChibiOS Streams]]
-- [ ] make serial read work ⏳ 2023-03-21
+- [x] make serial read work 🔼 ⏳ 2023-03-21 ✅ 2023-07-06

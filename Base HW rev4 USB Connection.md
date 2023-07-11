@@ -40,6 +40,100 @@ Plug: [[conn_usbc_plug_molex_1054440011]], https://www.digikey.de/de/products/de
 
 # Voltage sensing
 this network gives different voltages depending on which voltage rails are present. This way, the [[BaSe HW rev4 Microcontroller]] can detect faults on the voltage rails.
+The following image shows the real circuit on the left and then the equivalent circuits. The cases are dereferenced below. The basic idea is the following
+- Vsense line is connected to the pullup resistor R1. Therefore, if nothing else is connected, we measure 3,3V (case1)
+- when we dock, we attach R2, R3, R4 to Vsense. The system is powered off, therefore the 5V and 12V lines are connected to GND over the Relais
+	- when all is good, we measure 0.3V (case2)
+	- if one or both of the voltage rails are broken, we measure around 0,7V. We don't go on if this happens
+	- if both voltage rails are already on (can happen in error cases) we measure 2,64V immediately
+- after that, we power on
+	- when all is good, we measure around 2,64V
+	- if any rail is missing, the voltage is lower than that -> error
+![[Pasted image 20230707235212.png]]
+
+| Case      | Scenario                                       | 3,3V | 5V  | 12V | GND | Voltage to be measured |
+| --------- | ---------------------------------------------- | ---- | --- | --- | --- | ---------------------- |
+| 1         | undocked, idle                                 | x    | -   | -   | -   | 3,3V                   |
+| 2         | docked, hdd power off                          | x    | -   | -   | x   | 0,3V                   |
+| 2 no 5v   | docked, no gnd connection at 5v                | x    |     |     |     | 0,76V (derived)        |
+| 2 no 12v  | docked, no gnd connection at 12v               | x    |     |     |     | 0,74V (derived)        |
+| 2 neither | docked, no gnd connection at neither 5 nor 12v | x    |     |     |     | 0,84V (derived)        |
+| 3         | docked, only 5V present                        | x    | x   | -   | x   | 1,32V                  |
+| 4         | docked, only 12V present                       | x    | -   | x   | x   | 1,98V                  |
+| 5         | docked, both rails present                     | x    | x   | x   | x   | 2,64V                  |
+
+## Calculation of the resistor values
+
+### Derivation of the equations
+The image below shows the idea with case 3 (docked, 5v present, 12v not present)
+- Vcase3 = 1,32V
+- 3,3V is about 2V more than this, which can be modelled as a stacked voltage source over the measuring node
+![[Pasted image 20230708001126.png]]
+
+### Calculation using sympy 
+```python
+from sympy import symbols, Eq, solve
+
+r1 = symbols('r1')
+r2 = symbols('r2')
+r3 = symbols('r3')
+r4 = symbols('r4')
+
+c1_vol = 3.3
+c2_vol = 0.3
+c3_vol = 1.32
+c4_vol = 1.98
+c5_vol = 2.64
+
+c1 = Eq(r1, 10e4)
+c2 = Eq(3.3/c2_vol, (1/(1/r2 + 1/r3 + 1/r4)) )
+c3 = Eq(c3_vol, 1/(1/r3 + 1/r4) * ((3.3-c3_vol)/r1 + (5-c3_vol)/r2 ) )
+c4 = Eq(c4_vol, 1/(1/r2 + 1/r4) * ((3.3-c4_vol)/r1 + (12-c4_vol)/r3 ))
+c5 = Eq(c5_vol, r4 * ( (3.3-c5_vol)/r1 + (5-c5_vol)/r2 + (12-c5_vol)/r3 ))
+
+c2_vol_fault_none = symbols('c2_vol_fault_none')
+c2_fault_none = Eq(c2_vol_fault_none/3.3, (r4/(r1+r4)) )
+
+c2_vol_fault_no5v = symbols('c2_vol_fault_no5v')
+c2_fault_no5v = Eq(c2_vol_fault_no5v/3.3, (1/ (1/r4 + 1/r3) ) / ((1/ (1/r4 + 1/r3) ) + r1) )
+
+c2_vol_fault_no12v = symbols('c2_vol_fault_no12v')
+c2_fault_no12v = Eq(c2_vol_fault_no12v/3.3, (1/ (1/r4 + 1/r2) ) / ((1/ (1/r4 + 1/r2) ) + r1) )
+
+syms = [
+    r1,
+    r2,
+    r3,
+    r4,
+    c2_vol_fault_none,
+    c2_vol_fault_no5v,
+    c2_vol_fault_no12v
+]
+
+equations = [
+    c2,
+    c3,
+    c4,
+    c5,
+    c2_fault_none,
+    c2_fault_no5v,
+    c2_fault_no12v
+]
+
+results = solve(equations, syms)[0]
+print(results)
+```
+### Results
+
+| resistor | sympy output | scaled up | closest e92 value |
+| -------- | ------------ | --------- | ----------------- |
+| r1       | 44,00        |           |                   |
+| r2       | 66,67        |           |                   |
+| r3       | 80,00        |           |                   |
+| r4       | 15,77        |           |                   |
+
+## Dimensioning without the 3,3V Pullup (deprecated)
+this is the original calcultion. But since we cannot get a defined value using a digital input pin with an internal pullup when we need to sense for a 10k pulldown, I decided we need to go analog from the start and patch the external pullup
 
 | 12 V present | 5V present | voltage at supply_sense |
 | ------------ | ---------- | ----------------------- |

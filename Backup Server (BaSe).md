@@ -3,7 +3,7 @@ art: Gerät
 tools: kicad, fusion360
 programmiersprache: html, c, python
 ---
-[[B Projekte]]
+[[B Projekte]] #Projekte #aktuell 
 
 Für dieses Projekt sollte die Dokumentation hier in Obsidian eher kurzlebig sein. Alles Wichtige soll am Ende hier zu finden sein: https://github.com/M-Welsch/backup-server
 

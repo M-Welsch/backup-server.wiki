@@ -55,4 +55,8 @@ changing the capacitor to 1nF and then 100pF doesn't change much. Reason is not 
 While I think that a fast response time is more crucial than a lower power consumption by 900µA, I don't like the solution. The measurement circuit then consumes more power than the MCU itself!
 Need clear requirement here!
 
+# Overvoltage Protection
+doesn't work [[BaSe HW rev4 Bugs#Overvoltage Protection doesn't work]]
 
+# Motor driver
+works

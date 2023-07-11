@@ -24,3 +24,6 @@ Patch worked
 ![[Pasted image 20230608215846.png|500]]
 
 ![[Pasted image 20230611231042.png]]
+
+# Overvoltage Protection doesn't work
+The fuse would blow at about 5A. The TVS Diode [[diode_tvs_824501121]] draws this current at 16,11V, which is too much, see [[diode_tvs_we_824501121_measurement.pdf]]

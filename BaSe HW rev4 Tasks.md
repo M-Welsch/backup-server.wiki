@@ -9,7 +9,7 @@
 	- if the [[ChibiOS]] implementation works, we stay with ChibiOS
 - [ ] implement code that performs
 	- [ ] driving the [[Base HW rev4 Docking Mechanism]]
-		- [ ] control the motor controller
+		- [x] control the motor controller ✅ 2023-07-02
 	- [ ] ADC measurements -> output on virtual comport (See above)
 - [ ] Test how high the current measurement pin goes when
 	- [ ] just driving
