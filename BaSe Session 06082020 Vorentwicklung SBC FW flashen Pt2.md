@@ -1,7 +1,4 @@
----
-tags: "BaSe Protokolle"
-up: "BaSe Protokolle"
----
+[[Base Hardware rev3b]]
 
 das updaten der SBC-Firmware auf dem BaSe via pyupdi funktioniert nicht mehr, wenn die entsprechende serielle Schnittstelle schon einmal aktiviert war. Beispielsweise
 

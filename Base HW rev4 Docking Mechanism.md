@@ -1,5 +1,13 @@
 [[BaSe Hardware rev4]]
 
+# Preface
+this page describes the implementation using USB-C connectors. An alternative approach would be to use edge connectors. The following aspects came to mind
+- There is variety of them out there. Samtec tested some of them for 1k cycles, see [[Steckverbinder Edge HSEC8]]
+- Impedance can probably be controlled
+- cheap because they only require one discrete part. The male part is just the edge of a pcb
+- probably easier to mount
+- free(ish) choice of pin count
+
 a Motor shall drive a threaded spindle which then drives a carriage back and forth. This carriage shall hold an USB-C connector. A mating connector is fixed at the end of the carriage's runway. It therefore connects and disconnects the USB-C connection. 
 ![[Pasted image 20221215195447.png|500]]
 (image of an old version. No USB-C connection here)
@@ -102,3 +110,47 @@ for that we need
 - current measurement accuracy
 - over/undervoltage protection
 - general evaluation of the [[driver_motor_drv8220.pdf|drv8220]]
+
+# Bringup in hardware
+see [[BaSe HW rev4 Bringup#Docking and Undocking]]
+
+# Driving the Motor
+Docking is a little harsh. The frame bends when undocking or docking happens. Shrinking down the functions and turning on compiler optimizations didn't help (even though it reacted very fast to endswitch pressing)
+```c
+pcu_returncode_e undock(void) {  
+    _motorUndocking();  
+    while (measurement_getEndswitch() == NOT_PRESSED) {;}  
+    _motorBreak();  
+    return pcuSUCCESS;  
+}
+```
+
+the driver is connected to TIM1
+![[Pasted image 20230907210826.png]]
+Frequency seems to be a bit of a science. But to be fast I could start with 10kHz (https://electronics.stackexchange.com/a/242298 says 5-20kHz is probably a safe region). The ds for the [[driver_motor_drv8220.pdf#page=5]] says, it can follow up to 100kHz.
+
+AF2 is needed to use the timer output. I gonna use PA8 as PWM modulator and PA7 as a constant voltage
+![[Pasted image 20230907211529.png]]
+
+```c
+// halconf.h
+#if !defined(HAL_USE_PWM) || defined(__DOXYGEN__)  
+#define HAL_USE_PWM                         TRUE  
+#endif
+
+// mcuconf.h
+#define STM32_PWM_USE_TIM1                  TRUE
+
+// board.h
+PIN_MODE_ALTERNATE(MOTOR_DRV1) |         \  
+PIN_MODE_ALTERNATE(MOTOR_DRV2) |         \
+
+#define VAL_GPIOA_AFRL              ...
+                                     PIN_AFIO_AF(MOTOR_DRV2, 0U))  
+#define VAL_GPIOA_AFRH              (PIN_AFIO_AF(MOTOR_DRV1, 2U) |        \
+```
+
+- [x] implement PWM motor driving 🔼 🛫 2023-09-08 ✅ 2023-09-08
+
+## Idea for improvement
+use `static time_measurement_t sett, gett;` instead of timeout that counts runs of the while loop in `dock` and `undock`, see /home/max/Workspaces/private/base-pcu/ChibiOS/testhal/STM32/STM32F1xx/RTC/main.c for reference

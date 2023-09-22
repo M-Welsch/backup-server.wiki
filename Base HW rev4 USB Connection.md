@@ -51,16 +51,16 @@ The following image shows the real circuit on the left and then the equivalent c
 	- if any rail is missing, the voltage is lower than that -> error
 ![[Pasted image 20230707235212.png]]
 
-| Case      | Scenario                                       | 3,3V | 5V  | 12V | GND | Voltage to be measured |
-| --------- | ---------------------------------------------- | ---- | --- | --- | --- | ---------------------- |
-| 1         | undocked, idle                                 | x    | -   | -   | -   | 3,3V                   |
-| 2         | docked, hdd power off                          | x    | -   | -   | x   | 0,3V                   |
-| 2 no 5v   | docked, no gnd connection at 5v                | x    |     |     |     | 0,76V (derived)        |
-| 2 no 12v  | docked, no gnd connection at 12v               | x    |     |     |     | 0,74V (derived)        |
-| 2 neither | docked, no gnd connection at neither 5 nor 12v | x    |     |     |     | 0,84V (derived)        |
-| 3         | docked, only 5V present                        | x    | x   | -   | x   | 1,32V                  |
-| 4         | docked, only 12V present                       | x    | -   | x   | x   | 1,98V                  |
-| 5         | docked, both rails present                     | x    | x   | x   | x   | 2,64V                  |
+| Case      | Scenario                                       | 3,3V | 5V  | 12V | GND | Voltage to be measured | Voltage measured | ADC Value |
+| --------- | ---------------------------------------------- | ---- | --- | --- | --- | ---------------------- | ---------------- | --------- |
+| 1         | undocked, idle                                 | x    | -   | -   | -   | 3,3V                   | 3,3              | 3405      |
+| 2         | docked, hdd power off                          | x    | -   | -   | x   | 0,3V                   | 0,76             | 982       |
+| 2 no 5v   | docked, no gnd connection at 5v                | x    |     |     |     | 0,76V (derived)        |                  |           |
+| 2 no 12v  | docked, no gnd connection at 12v               | x    |     |     |     | 0,74V (derived)        |                  |           |
+| 2 neither | docked, no gnd connection at neither 5 nor 12v | x    |     |     |     | 0,84V (derived)        |                  |           |
+| 3         | docked, only 5V present                        | x    | x   | -   | x   | 1,32V                  | 1,57             | 1901      |
+| 4         | docked, only 12V present                       | x    | -   | x   | x   | 1,98V                  | 2,3              | 2801      |
+| 5         | docked, both rails present                     | x    | x   | x   | x   | 2,64V                  | 2,68             | 3193      |
 
 ## Calculation of the resistor values
 
@@ -125,12 +125,12 @@ print(results)
 ```
 ### Results
 
-| resistor | sympy output | scaled up | closest e92 value |
-| -------- | ------------ | --------- | ----------------- |
-| r1       | 44,00        |           |                   |
-| r2       | 66,67        |           |                   |
-| r3       | 80,00        |           |                   |
-| r4       | 15,77        |           |                   |
+| resistor in calculation | resistor in schematic | Voltage Rail | sympy output | multiplied by 200 | closest e92 value |
+| ----------------------- | --------------------- | ------------ | ------------ | ----------------- | ----------------- |
+| r1                      | R28                   | 3,3V         | 44,00        | 8800              | 8,87k             |
+| r2                      | R22                   | 5V           | 66,67        | 13334             | 13,3k             |
+| r3                      | R26                   | 12V          | 80,00        | 16000             | 15,8k             |
+| r4                      | R23                   | GND          | 15,77        | 3154              | 3,16k             |
 
 ## Dimensioning without the 3,3V Pullup (deprecated)
 this is the original calcultion. But since we cannot get a defined value using a digital input pin with an internal pullup when we need to sense for a 10k pulldown, I decided we need to go analog from the start and patch the external pullup

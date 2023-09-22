@@ -30,3 +30,5 @@ wire to these pins^[[[mcu_STM32F070RBT6.pdf]], page 28]
 
 # Caution
 ChibiOS (or the respecitve thread) seems to freeze in some way, when the PC doesn't pick up the data. I had a program that periodically sends out a string and toggles a LED. When I deactivate the terminal program on my pc (cutecom in my case), the LED stopped toggling after some time.
+
+problem is not reproducible
